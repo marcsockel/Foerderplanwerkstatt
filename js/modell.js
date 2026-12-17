@@ -149,8 +149,8 @@ const Speicher = {
   get optionen() {
     let o;
     try { o = JSON.parse(localStorage.getItem('foerderplan:optionen')); } catch { /* Standard nehmen */ }
-    return { titel: text(o?.titel ?? TITEL), ort: text(o?.ort ?? ORT), quer: o?.quer === true, ausgang: o?.ausgang === true, seiten: o?.seiten !== false, fuss: text(o?.fuss),
-      fussAngaben: FUSS_ANGABEN.filter(k => Array.isArray(o?.fussAngaben) && o.fussAngaben.includes(k)) };
+    return { titel: text(o?.titel ?? TITEL), ort: text(o?.ort ?? ORT), quer: o?.quer !== false, ausgang: o?.ausgang === true, seiten: o?.seiten !== false, fuss: text(o?.fuss),
+      fussAngaben: FUSS_ANGABEN.filter(k => (Array.isArray(o?.fussAngaben) ? o.fussAngaben : ['titel', 'name']).includes(k)) };
   },
   set optionen(o) { localStorage.setItem('foerderplan:optionen', JSON.stringify(o)); },
   get gesichertAm() { return Number(localStorage.getItem('foerderplan:sicherung')) || 0; },
