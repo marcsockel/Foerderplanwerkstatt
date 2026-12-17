@@ -76,3 +76,13 @@ test('Fortschreiben und Vorlage', () => {
 test('Fremde Dateien werden abgelehnt', () => {
   assert.throws(() => M.leseDatei('{"a":1}'), /keine Förderplan/);
 });
+
+test('Ausgangslage: bleibt beim Laden und Fortschreiben, nicht in der Vorlage', () => {
+  const p = M.neuerPlan(); p.a.motorik = 'Hält den Stift\nverkrampft';
+  const [q] = M.leseDatei(JSON.stringify({ format: 'foerderplan', version: 1, plan: p }));
+  assert.equal(q.a.motorik, p.a.motorik);
+  assert.ok(!M.inhaltGleich(q, M.neuerPlan()));
+  assert.equal(M.fortschreiben(p).a.motorik, p.a.motorik);
+  assert.equal(M.alsVorlage(p).a.motorik, '');
+  assert.equal(M.pruefePlan({ f: {}, b: {} }).a.motorik, '');   // Pläne von vor der Spalte
+});

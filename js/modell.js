@@ -1,10 +1,16 @@
 // Datenmodell: Pläne anlegen, prüfen, alte Dateien übernehmen, speichern.
 //
-// plan = { id, erstellt, geaendert, f: {Kopffelder}, b: { bereichId: [ziel, …] } }
+// plan = { id, erstellt, geaendert, f: {Kopffelder}, b: { bereichId: [ziel, …] }, a: { bereichId: Ausgangslage } }
 // ziel = { g: Gruppe, z: Text, eigen, an, m: [gewählte Maßnahmen], me: [eigene Maßnahmen] }
 //
 // Ziele werden über ihren Text gespeichert, nicht über ihre Position. Dadurch
 // bleiben Pläne richtig, auch wenn die Bibliothek später ergänzt wird.
+
+// Vorgaben, solange in den Optionen nichts anderes steht.
+// Schule und Ort sind erfunden.
+const TITEL = 'Förderplan Krähennest-Schule Neustadt';
+const ORT = 'Neustadt';
+const FUSS_ANGABEN = ['titel', 'name', 'klasse', 'datum'];
 
 const FELDER = ['datumOben', 'name', 'klasse', 'fs', 'gab', 'sj', 'kl', 'fl', 'evaluation', 'datum'];
 
@@ -18,6 +24,7 @@ function neuerPlan() {
     id: neueId(), erstellt: jetzt, geaendert: jetzt,
     f: Object.fromEntries(FELDER.map(k => [k, ''])),
     b: Object.fromEntries(BEREICHE.map(b => [b.id, []])),
+    a: Object.fromEntries(BEREICHE.map(b => [b.id, ''])),
   };
 }
 
@@ -34,6 +41,7 @@ function pruefePlan(roh) {
   if (Number.isFinite(roh?.geaendert)) p.geaendert = roh.geaendert;
   FELDER.forEach(k => { p.f[k] = text(roh?.f?.[k]); });
   BEREICHE.forEach(b => {
+    p.a[b.id] = text(roh?.a?.[b.id]);
     const liste = Array.isArray(roh?.b?.[b.id]) ? roh.b[b.id] : [];
     liste.forEach(e => {
       const z = text(e?.z);
@@ -99,7 +107,7 @@ function leseDatei(inhalt) {
   throw new Error('Das ist keine Förderplan-Datei.');
 }
 
-const inhaltGleich = (a, b) => JSON.stringify([a.f, a.b]) === JSON.stringify([b.f, b.b]);
+const inhaltGleich = (a, b) => JSON.stringify([a.f, a.b, a.a]) === JSON.stringify([b.f, b.b, b.a]);
 
 // Gleiches Kind, neuer Zeitraum: Ziele bleiben, Zeitangaben und Evaluation werden leer.
 function fortschreiben(plan) {
@@ -107,10 +115,11 @@ function fortschreiben(plan) {
   ['datumOben', 'gab', 'evaluation', 'datum'].forEach(k => { p.f[k] = ''; });
   return p;
 }
-// Anderes Kind: zusätzlich ohne Namen und Förderschwerpunkt.
+// Anderes Kind: zusätzlich ohne Namen, Förderschwerpunkt und Ausgangslage.
 function alsVorlage(plan) {
   const p = fortschreiben(plan);
   p.f.name = ''; p.f.fs = '';
+  BEREICHE.forEach(b => { p.a[b.id] = ''; });
   return p;
 }
 
@@ -136,6 +145,14 @@ const Speicher = {
   },
   sichere(plan) { localStorage.setItem(this.PRE + plan.id, JSON.stringify(plan)); },
   loesche(id) { localStorage.removeItem(this.PRE + id); },
+  // Druckoptionen gelten für alle Pläne.
+  get optionen() {
+    let o;
+    try { o = JSON.parse(localStorage.getItem('foerderplan:optionen')); } catch { /* Standard nehmen */ }
+    return { titel: text(o?.titel ?? TITEL), ort: text(o?.ort ?? ORT), quer: o?.quer === true, ausgang: o?.ausgang === true, seiten: o?.seiten !== false, fuss: text(o?.fuss),
+      fussAngaben: FUSS_ANGABEN.filter(k => Array.isArray(o?.fussAngaben) && o.fussAngaben.includes(k)) };
+  },
+  set optionen(o) { localStorage.setItem('foerderplan:optionen', JSON.stringify(o)); },
   get gesichertAm() { return Number(localStorage.getItem('foerderplan:sicherung')) || 0; },
   set gesichertAm(t) { localStorage.setItem('foerderplan:sicherung', t); },
 };

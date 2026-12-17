@@ -27,6 +27,24 @@ button{cursor:pointer;}
 .tbtn.p:hover{background:#4d7edb;}
 #status{font-size:11px;color:var(--leise);white-space:nowrap;}
 #status.fehler{color:#f38ba8;font-weight:700;}
+
+/* Optionen */
+.opt{position:relative;}
+#optionen{position:absolute;top:calc(100% + 8px);right:0;width:270px;background:#1c1e23;border:1.5px solid var(--linie);border-radius:8px;padding:14px 16px;z-index:20;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.opt-titel{display:block;font-size:12px;font-weight:700;margin-bottom:6px;}
+.opt-format{display:flex;gap:6px;margin-bottom:12px;}
+.opt-format button{flex:1;padding:6px 4px;border-radius:5px;border:1.5px solid var(--hover);background:var(--linie);font-size:12px;font-weight:700;}
+.opt-format button[aria-pressed=true]{border-color:var(--hell);background:var(--hell);color:#1c1e23;}
+.opt-angaben{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-bottom:10px;}
+.opt-angaben label{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.opt-angaben input{accent-color:var(--hell);width:14px;height:14px;}
+.opt-haken{display:flex;align-items:center;gap:9px;margin-bottom:12px;cursor:pointer;}
+.opt-haken input{accent-color:var(--hell);width:14px;height:14px;}
+#optionen input[type=text]{display:block;width:100%;background:var(--linie);border:1.5px solid var(--hover);border-radius:5px;padding:6px 8px;margin-bottom:12px;}
+#optionen textarea{display:block;width:100%;background:var(--linie);border:1.5px solid var(--hover);border-radius:5px;padding:6px 8px;resize:vertical;}
+#optionen textarea::placeholder{color:var(--leise);}
+#optionen p{font-size:11px;line-height:1.4;color:var(--leise);margin:0 0 12px;}
+#optionen p:last-child{margin:8px 0 0;}
 #layout{flex:1;display:flex;min-height:0;}
 
 /* Übersicht */
@@ -90,6 +108,10 @@ button{cursor:pointer;}
 .ziel.an>.haken{font-weight:700;}
 .ziel.treffer{box-shadow:0 0 0 2px var(--hell);border-radius:6px;}
 .massn{padding-left:22px;color:#3d424b;}
+.ausgang{margin-bottom:12px;}
+.ausgang label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;}
+.ausgang textarea{display:block;width:100%;border:1.5px solid #ddd;border-radius:4px;padding:6px 8px;resize:none;overflow:hidden;line-height:1.35;}
+.ausgang textarea:focus{border-color:var(--blau);outline:none;}
 .frei{display:flex;align-items:flex-start;gap:4px;margin:4px 0;}
 .frei textarea{flex:1;min-width:0;border:1.5px solid #ddd;border-radius:4px;padding:4px 7px;resize:none;overflow:hidden;background:#fff;line-height:1.35;}
 .frei textarea:focus{border-color:var(--blau);outline:none;}
@@ -100,8 +122,15 @@ button{cursor:pointer;}
 
 /* Blatt: Aussehen wie der bisherige Förderplan */
 #canvas{flex:1;min-width:0;overflow:auto;padding:24px;}
-.page{font-family:Arial,sans-serif;font-size:12px;color:#222;width:100%;max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;border-radius:4px;border-top:5px solid var(--hell);box-shadow:0 4px 22px rgba(0,0,0,.12);padding:13mm 12mm;}
-.page h1{font-size:17px;margin-bottom:18px;}
+.page,.bogen{font-family:Arial,sans-serif;font-size:12px;color:#222;background:#fff;display:flex;flex-direction:column;}
+.page{width:100%;max-width:210mm;min-height:297mm;margin:0 auto;border-radius:4px;border-top:5px solid var(--hell);box-shadow:0 4px 22px rgba(0,0,0,.12);padding:13mm 12mm;}
+.quer .page{max-width:297mm;min-height:210mm;}
+.inhalt{flex:1;}
+.fuss{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;margin-top:6mm;font-size:10.5px;line-height:1.35;color:#555;}
+.fuss-text{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.seite{white-space:nowrap;}
+.page h1 input{width:100%;border-bottom:1px dashed #b9c0cb;}
+.inhalt h1{overflow-wrap:anywhere;font-size:17px;margin-bottom:18px;}
 .page input,.page textarea{border:none;background:transparent;border-radius:2px;}
 .page input:hover,.page textarea:hover{background:#f3f6fb;}
 .page input:focus,.page textarea:focus{outline:none;background:#e9f0fc;}
@@ -115,10 +144,13 @@ button{cursor:pointer;}
 .info-table input{width:100%;padding:2px 0;}
 .fp-table th{background:#B0C2CF;padding:8px 10px;text-align:left;border:1px solid #82a0b2;overflow-wrap:break-word;}
 .fp-table th:nth-child(1){width:22%;}.fp-table th:nth-child(2){width:36%;}
+.mit-ausgang th:nth-child(1){width:21%;}.mit-ausgang th:nth-child(2){width:23%;}.mit-ausgang th:nth-child(3){width:26%;}
+.fp-table textarea{display:block;width:100%;resize:none;overflow:hidden;line-height:1.4;}
+.ausgang-zeile{min-height:1.4em;white-space:pre-wrap;}
 .fp-table td{border:1px solid #bfcdd8;padding:8px 10px;vertical-align:top;overflow-wrap:break-word;line-height:1.4;}
-.fp-table tbody tr{cursor:pointer;}
-.fp-table tbody tr:hover{background:#f8fafd;}
-.fp-table tbody tr.an{background:#f1f6fe;}
+.page .fp-table tbody tr{cursor:pointer;}
+.page .fp-table tbody tr:hover{background:#f8fafd;}
+.page .fp-table tbody tr.an{background:#f1f6fe;}
 .bereich-btn{background:none;border:none;font-weight:bold;text-align:left;}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
 .chip{padding:2px 8px;border-radius:10px;background:#2E75B6;color:#fff;font-size:10.5px;}
@@ -137,8 +169,19 @@ button{cursor:pointer;}
 .eval-druck{white-space:pre-wrap;overflow-wrap:break-word;min-height:3em;line-height:1.4;}
 .unterschrift{break-inside:avoid;margin-top:28px;}
 .sig-date input{width:200px;border-bottom:1px solid #444;padding-bottom:2px;}
+.page .sig-date .ort{width:auto;field-sizing:content;min-width:3em;max-width:60%;border-bottom:1px dashed #b9c0cb;}
 .sig-lines{display:flex;gap:80px;margin-top:68px;}
 .sig-lines div{flex:1;border-top:1px solid #444;padding-top:4px;font-size:11px;color:#555;}
+
+/* Druckseiten: liegen unsichtbar neben dem Bildschirm, damit js/druck.js sie ausmessen kann */
+#druck{position:fixed;left:-9999px;top:0;visibility:hidden;}
+.bogen{width:210mm;height:296mm;padding:15mm 15mm 10mm;}
+.quer .bogen{width:297mm;height:209mm;}
+.bogen .inhalt{min-height:0;}
+.bogen .druck{display:inline;}
+.bogen .eval-druck{display:block;}
+.bogen .info-table .lbl{display:inline;margin-right:4px;}
+.bogen .sig-date .druck:not(.ort){display:inline-block;min-width:200px;min-height:1.3em;border-bottom:1px solid #444;vertical-align:bottom;}
 
 /* Dialog und Meldung */
 dialog{margin:auto;border:none;border-radius:10px;padding:22px 24px;max-width:380px;box-shadow:0 8px 32px rgba(0,0,0,.35);}
@@ -163,7 +206,9 @@ dialog p{margin:8px 0 18px;line-height:1.5;color:#444;}
   .wbtn{width:auto;margin:0;}
   #canvas{order:3;flex:none;padding:10px;}
   .page{min-height:0;padding:16px 12px;}
-  .info-table tr{display:grid;}
+  .page .info-table tr{display:grid;}
+  .opt{position:static;}
+  #optionen{top:100%;left:10px;right:10px;width:auto;}
   input,textarea{font-size:16px!important;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
@@ -171,14 +216,13 @@ dialog p{margin:8px 0 18px;line-height:1.5;color:#444;}
 @page{size:A4 portrait;margin:1.5cm;}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  #toolbar,#sidebar,#props,#toast,.page input,.page textarea,.page-hint{display:none!important;}
-  .druck{display:inline;}
-  .eval-druck{display:block;}
-  body,#layout,#canvas{display:block;height:auto;overflow:visible;background:#fff;padding:0;}
-  .page{max-width:none;min-height:0;padding:0;margin:0;border:none;border-radius:0;box-shadow:none;}
-  .info-table tr{display:table-row;}
-  .info-table .lbl{display:inline;margin-right:4px;}
-  .fp-table tbody tr,.fp-table tbody tr.an{background:none;}
-  .sig-date .druck{display:inline-block;min-width:200px;min-height:1.3em;border-bottom:1px solid #444;vertical-align:bottom;}
-  .p-ziel,.p-massn{break-inside:avoid;}
+  #toolbar,#toast,.editor #layout{display:none!important;}
+  body,#layout{display:block;height:auto;min-height:0;overflow:visible;background:#fff;}
+  #druck{position:static;visibility:visible;}
+  /* Feste Breite nötig: Safari verkleinert auf Papierbreite nur, wenn es die volle Breite sieht. */
+  .rand{width:210mm;break-after:page;break-inside:avoid;overflow:hidden;}
+  .quer .rand{width:297mm;}
+  .rand:last-child{break-after:auto;}
+  .gedreht .rand{width:210mm;height:296mm;}
+  .gedreht .bogen{transform:rotate(90deg) translateY(-100%);transform-origin:top left;}
 }

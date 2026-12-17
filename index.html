@@ -7,10 +7,12 @@
 <title>Förderplanwerkstatt</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<style id="seitenformat"></style>
 </head>
 <body>
 <header id="toolbar"></header>
 <div id="layout"></div>
+<div id="druck" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="datei" accept=".json,application/json" multiple hidden>
 <dialog id="frage">
@@ -25,6 +27,7 @@
 </dialog>
 <script src="js/bibliothek.js"></script>
 <script src="js/modell.js"></script>
+<script src="js/druck.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

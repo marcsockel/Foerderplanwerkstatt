@@ -9,7 +9,8 @@ Browser, ohne Server und ohne Installation: `index.html` öffnen genügt.
 |---|---|
 | `js/bibliothek.js` | Alle Bereiche, Ziele und Maßnahmen |
 | `js/modell.js` | Plan-Format, Speichern, Laden alter JSON-Dateien |
-| `js/app.js` | Oberfläche; Schulname und Ort stehen ganz oben |
+| `js/app.js` | Oberfläche; Überschrift und Ort ändert man unter „Optionen“ |
+| `js/druck.js` | Aufteilung in A4-Seiten, Fußzeile, Seitenzahlen |
 | `style.css` | Design und Druckansicht |
 | `test/modell.test.js` | Tests, Aufruf: `node --test` |
 
