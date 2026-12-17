@@ -1,0 +1,4 @@
+.DS_Store
+# Schülerdaten gehören nicht ins Repo
+*.json
+.claude/
